@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dad's Oxygen Helper</title>
+<style>
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; 
+  font-size: 18px; 
+  line-height: 1.5;
+  background: #f5f7fa;
+  padding-bottom: 60px;
+}
+
+.container { 
+  max-width: 100%;
+  margin: 0;
+  padding: 10px;
+}
+
+/* Global Header - Made more compact for mobile */
+.global-header { 
+  background: linear-gradient(135deg, #0066cc 0%, #004999 100%);
+  color: white; 
+  padding: 15px; 
+  margin-bottom: 15px; 
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.global-header h1 { 
+  font-size: 26px; 
+  margin-bottom: 12px;
+}
+
+.header-info { 
+  font-size: 16px; 
+  line-height: 1.6; 
+  background: rgba(255,255,255,0.15); 
+  padding: 12px; 
+  border-radius: 8px; 
+  margin-bottom: 10px;
+}
+
+.header-info div { 
+  margin-bottom: 6px;
+}
+
+.edit-link { 
+  color: #ffeb3b; 
+  text-decoration: underline;
+  font-weight: 600;
+  display: inline-block;
+  padding: 5px;
+  margin-left: 5px;
+}
+
+.safety-banner { 
+  background: #ff5722; 
+  color: white; 
+  padding: 12px; 
+  border-radius: 8px; 
+  font-weight: bold; 
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Navigation - Fixed at bottom for mobile */
+.nav-buttons { 
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 2px solid #ddd;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 8px;
+  z-index: 1000;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-btn { 
+  background: white;
+  color: #0066cc;
+  border: none;
+  padding: 10px 5px; 
+  font-size: 14px; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  touch-action: manipulation;
+}
+
+.nav-btn:active { 
+  background: #e3f2fd;
+  transform: scale(0.95);
+}
+
+.nav-icon {
+  font-size: 24px;
+}
+
+.nav-label {
+  font-size: 12px;
+}
+
+/* Content Area */
+#content {
+  min-height: 200px;
+  padding-bottom: 20px;
+}
+
+.screen-title { 
+  font-size: 26px; 
+  font-weight: bold; 
+  margin-bottom: 15px; 
+  color: #0066cc;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Home Screen - Simplified for mobile */
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 5px;
+}
+
+.category-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 3px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-decoration: none;
+  display: block;
+  touch-action: manipulation;
+}
+
+.category-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.category-card.urgent {
+  border-color: #ff9800;
+  background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+}
+
+.category-card.emergency {
+  border-color: #f44336;
+  background: linear-gradient(135deg, #ffebee 0%, #ffffff 100%);
+}
+
+.category-card.info {
+  border-color: #2196F3;
+  background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+}
+
+.category-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.category-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #333;
+  text-align: center;
+}
+
+.category-subtitle {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+}
+
+/* Task Container */
+.task-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+/* Steps */
+.step-list { 
+  list-style: none; 
+  counter-reset: step; 
+  padding: 0;
+  margin: 20px 0;
+}
+
+.step-list li { 
+  font-size: 18px; 
+  margin-bottom: 20px; 
+  padding-left: 55px; 
+  position: relative; 
+  counter-increment: step;
+  line-height: 1.5;
+}
+
+.step-list li::before { 
+  content: counter(step); 
+  position: absolute; 
+  left: 0; 
+  top: 0; 
+  background: #0066cc; 
+  color: white; 
+  width: 40px; 
+  height: 40px; 
+  border-radius: 50%; 
+  text-align: center; 
+  line-height: 40px; 
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* Info Boxes */
+.note-box { 
+  background: #fff9c4; 
+  border-left: 5px solid #fbc02d; 
+  padding: 15px; 
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 17px;
+}
+
+.warning-box { 
+  background: #ffebee; 
+  border-left: 5px solid #f44336; 
+  padding: 15px; 
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 17px;
+}
+
+.info-box {
+  background: #e3f2fd;
+  border-left: 5px solid #2196F3;
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 17px;
+}
+
+.note-box strong,
+.warning-box strong,
+.info-box strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+/* Wizard */
+.wizard-prompt { 
+  font-size: 22px; 
+  font-weight: bold; 
+  margin-bottom: 20px; 
+  color: #d32f2f;
+  text-align: center;
+  background: #ffebee;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.choice-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.choice-button { 
+  background: white;
+  border: 3px solid #2196F3; 
+  color: #000; 
+  padding: 18px; 
+  font-size: 18px; 
+  border-radius: 10px; 
+  text-align: left;
+  display: block;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.choice-button:active { 
+  background: #e3f2fd;
+  transform: scale(0.98);
+}
+
+/* Troubleshooting Card */
+.troubleshooting-card { 
+  background: white;
+  border: 3px solid #ff9800; 
+  padding: 20px; 
+  border-radius: 12px;
+  margin: 10px;
+}
+
+.card-section { 
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.card-section:last-child {
+  border-bottom: none;
+}
+
+.card-section h3 { 
+  font-size: 20px; 
+  color: #d84315; 
+  margin-bottom: 12px;
+}
+
+.card-section p { 
+  font-size: 18px; 
+  font-weight: bold;
+  background: #fff3e0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.card-section ul { 
+  list-style: none; 
+  counter-reset: cardstep; 
+  padding: 0;
+  margin-top: 12px;
+}
+
+.card-section ul li { 
+  font-size: 17px; 
+  margin-bottom: 15px; 
+  padding-left: 50px; 
+  position: relative; 
+  counter-increment: cardstep;
+  line-height: 1.5;
+}
+
+.card-section ul li::before { 
+  content: counter(cardstep); 
+  position: absolute; 
+  left: 0; 
+  top: 0; 
+  background: #ff9800; 
+  color: white; 
+  width: 35px; 
+  height: 35px; 
+  border-radius: 50%; 
+  text-align: center; 
+  line-height: 35px;
+  font-weight: bold;
+}
+
+/* Calculator */
+.calculator-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 10px;
+}
+
+.calc-inputs {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.calc-input-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 18px;
+}
+
+.calc-input-group select {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background: white;
+}
+
+.calc-result {
+  background: #e3f2fd;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #0066cc;
+  border: 3px solid #2196F3;
+  margin-top: 15px;
+}
+
+/* Settings Form */
+.settings-form { 
+  background: white;
+  padding: 20px; 
+  border-radius: 12px;
+  margin: 10px;
+}
+
+.form-group { 
+  margin-bottom: 20px;
+}
+
+.form-group label { 
+  display: block; 
+  font-size: 18px; 
+  font-weight: bold; 
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form-group input { 
+  width: 100%; 
+  padding: 14px; 
+  font-size: 18px; 
+  border: 2px solid #ccc; 
+  border-radius: 8px;
+}
+
+.save-button { 
+  background: #4CAF50; 
+  color: white; 
+  border: none; 
+  padding: 16px 30px; 
+  font-size: 20px; 
+  border-radius: 10px; 
+  font-weight: bold;
+  width: 100%;
+  touch-action: manipulation;
+}
+
+.save-button:active {
+  background: #45a049;
+  transform: scale(0.98);
+}
+
+.success-message { 
+  background: #c8e6c9; 
+  color: #2e7d32; 
+  padding: 15px; 
+  border-radius: 8px; 
+  margin-top: 15px; 
+  display: none;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Printables */
+.printables-content { 
+  background: white;
+  padding: 20px; 
+  border: 2px solid #ccc; 
+  border-radius: 12px; 
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 16px;
+  margin: 10px;
+}
+
+/* Loading State */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+/* Ensure content is visible */
+.show {
+  display: block !important;
+}
+
+.hide {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="global-header">
+    <h1>💨 Dad's Oxygen Helper</h1>
+    <div class="header-info">
+      <div><strong>Prescription:</strong> <span id="presc">2 LPM with activity</span> <a class="edit-link" href="#settings" onclick="showScreen('settings'); return false;">Edit</a></div>
+      <div><strong>Equipment help:</strong> <span id="prov">UW Health Care Direct (608) 831-8555</span></div>
+      <div><strong>Emergency:</strong> Call 911</div>
+    </div>
+    <div class="safety-banner">⚠️ No smoking. No open flames. No oil/grease near oxygen.</div>
+  </div>
+
+  <div id="content" class="show">
+    <div class="loading">Loading...</div>
+  </div>
+</div>
+
+<div class="nav-buttons">
+  <a href="#home" class="nav-btn" onclick="showScreen('home'); return false;">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </a>
+  <a href="#back" class="nav-btn" onclick="goBack(); return false;">
+    <span class="nav-icon">←</span>
+    <span class="nav-label">Back</span>
+  </a>
+  <a href="#printables" class="nav-btn" onclick="showScreen('printables'); return false;">
+    <span class="nav-icon">📄</span>
+    <span class="nav-label">Print</span>
+  </a>
+  <a href="#settings" class="nav-btn" onclick="showScreen('settings'); return false;">
+    <span class="nav-icon">⚙️</span>
+    <span class="nav-label">Settings</span>
+  </a>
+</div>
+
+<script>
+// Make everything work with inline onclick handlers for better mobile compatibility
+let currentScreen = 'home';
+let screenHistory = [];
+
+// Initialize on page load
+window.addEventListener('DOMContentLoaded', function() {
+  console.log('Page loaded, initializing...');
+  loadSavedSettings();
+  showScreen('home');
+});
+
+// Also try to initialize after a short delay as fallback
+setTimeout(function() {
+  if (currentScreen === 'home' && document.getElementById('content').innerHTML.indexOf('Loading') > -1) {
+    console.log('Fallback initialization...');
+    showScreen('home');
+  }
+}, 500);
+
+function loadSavedSettings() {
+  try {
+    const savedPresc = localStorage.getItem('prescription');
+    const savedProv = localStorage.getItem('provider');
+    if (savedPresc) document.getElementById('presc').textContent = savedPresc;
+    if (savedProv) document.getElementById('prov').textContent = savedProv;
+  } catch (e) {
+    console.log('Could not load settings:', e);
+  }
+}
+
+function showScreen(screenId) {
+  console.log('Showing screen:', screenId);
+  
+  if (currentScreen !== screenId && currentScreen !== '') {
+    screenHistory.push(currentScreen);
+  }
+  currentScreen = screenId;
+  
+  const content = document.getElementById('content');
+  content.className = 'show';
+  
+  if (screenId === 'home') {
+    content.innerHTML = renderHome();
+  } else if (screenId === 'settings') {
+    content.innerHTML = renderSettings();
+  } else if (screenId === 'printables') {
+    content.innerHTML = renderPrintables();
+  } else if (screenId === 'use_concentrator') {
+    content.innerHTML = renderUseConcentrator();
+  } else if (screenId === 'fill_portable') {
+    content.innerHTML = renderFillPortable();
+  } else if (screenId === 'use_portable') {
+    content.innerHTML = renderUsePortable();
+  } else if (screenId === 'tank_duration') {
+    content.innerHTML = renderTankDuration();
+  } else if (screenId === 'cleaning') {
+    content.innerHTML = renderCleaning();
+  } else if (screenId === 'travel') {
+    content.innerHTML = renderTravel();
+  } else if (screenId === 'concentrator_alarm_wizard') {
+    content.innerHTML = renderConcentratorWizard();
+  } else if (screenId === 'ultrafill_alarm_wizard') {
+    content.innerHTML = renderUltrafillWizard();
+  } else if (screenId.startsWith('trouble_')) {
+    content.innerHTML = renderTroubleshooting(screenId);
+  }
+  
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (screenHistory.length > 0) {
+    const prev = screenHistory.pop();
+    currentScreen = '';
+    showScreen(prev);
+  } else {
+    showScreen('home');
+  }
+}
+
+function renderHome() {
+  return `
+    <h2 class="screen-title">What do you need help with?</h2>
+    <div class="category-grid">
+      <a href="#use_concentrator" class="category-card" onclick="showScreen('use_concentrator'); return false;">
+        <div class="category-icon">🏥</div>
+        <div class="category-title">Use Oxygen Now</div>
+        <div class="category-subtitle">Start concentrator</div>
+      </a>
+      
+      <a href="#concentrator_alarm" class="category-card urgent" onclick="showScreen('concentrator_alarm_wizard'); return false;">
+        <div class="category-icon">🔔</div>
+        <div class="category-title">Concentrator Beeping</div>
+        <div class="category-subtitle">Troubleshoot alarms</div>
+      </a>
+      
+      <a href="#fill_portable" class="category-card" onclick="showScreen('fill_portable'); return false;">
+        <div class="category-icon">⛽</div>
+        <div class="category-title">Fill Portable Tank</div>
+        <div class="category-subtitle">Use UltraFill</div>
+      </a>
+      
+      <a href="#ultrafill_alarm" class="category-card urgent" onclick="showScreen('ultrafill_alarm_wizard'); return false;">
+        <div class="category-icon">⚠️</div>
+        <div class="category-title">UltraFill Beeping</div>
+        <div class="category-subtitle">Troubleshoot filler</div>
+      </a>
+      
+      <a href="#use_portable" class="category-card" onclick="showScreen('use_portable'); return false;">
+        <div class="category-icon">🚶</div>
+        <div class="category-title">Use Portable Tank</div>
+        <div class="category-subtitle">Go out</div>
+      </a>
+      
+      <a href="#tank_duration" class="category-card info" onclick="showScreen('tank_duration'); return false;">
+        <div class="category-icon">⏱️</div>
+        <div class="category-title">Tank Duration</div>
+        <div class="category-subtitle">How long will it last?</div>
+      </a>
+      
+      <a href="#cleaning" class="category-card info" onclick="showScreen('cleaning'); return false;">
+        <div class="category-icon">🧹</div>
+        <div class="category-title">Cleaning & Maintenance</div>
+        <div class="category-subtitle">Care reminders</div>
+      </a>
+      
+      <a href="#travel" class="category-card info" onclick="showScreen('travel'); return false;">
+        <div class="category-icon">✈️</div>
+        <div class="category-title">Travel with Oxygen</div>
+        <div class="category-subtitle">Car, plane, etc.</div>
+      </a>
+    </div>
+  `;
+}
+
+function renderUseConcentrator() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">Using the Oxygen Concentrator</h2>
+      <ol class="step-list">
+        <li>Make sure the concentrator is plugged into a working outlet.</li>
+        <li>Press the power switch to turn it ON. The green light should come on.</li>
+        <li>Wait 5-10 minutes for the machine to warm up and produce oxygen.</li>
+        <li>Attach the nasal cannula (nose tubes) to the oxygen outlet on the front.</li>
+        <li>Put on the nasal cannula and adjust the tubing for comfort.</li>
+        <li>The green light shows it's working. If you see yellow or red lights, check troubleshooting.</li>
+      </ol>
+      
+      <div class="note-box">
+        <strong>Important Notes:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Keep the concentrator at least 5 feet from heat sources and flames</li>
+          <li>The machine needs space for air circulation</li>
+          <li>Clean the filter weekly</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderFillPortable() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">Filling a Portable Cylinder</h2>
+      
+      <div class="warning-box">
+        <strong>Important:</strong> Only cylinders with the special green connector can be refilled!
+      </div>
+      
+      <ol class="step-list">
+        <li>Make sure the UltraFill is plugged in and the concentrator is running.</li>
+        <li>Remove the portable cylinder from its bag/cart.</li>
+        <li>Connect the cylinder to the UltraFill - it should click securely.</li>
+        <li>Press the START button. The blue bars will show filling progress.</li>
+        <li>Wait for all blue bars to light up (takes about 2 hours).</li>
+        <li>The UltraFill will beep twice when complete.</li>
+        <li>Turn off the UltraFill and disconnect the cylinder.</li>
+      </ol>
+      
+      <div class="note-box">
+        <strong>Tips:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>You can leave it filling and do other things</li>
+          <li>Don't try to fill cylinders without the green connector</li>
+          <li>Make sure the connection is tight</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderUsePortable() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">Using a Portable Cylinder</h2>
+      
+      <ol class="step-list">
+        <li>Check the pressure gauge - needle should be in the green zone (above 500 PSI).</li>
+        <li>If gauge shows empty, fill it using the UltraFill.</li>
+        <li>Turn the valve on top counterclockwise to open it slowly.</li>
+        <li>Set the flow rate dial to your prescribed setting (usually 2 LPM).</li>
+        <li>Attach your nasal cannula to the outlet.</li>
+        <li>Put on the cannula and adjust for comfort.</li>
+        <li>When done, turn off both the flow dial AND the valve on top.</li>
+      </ol>
+      
+      <div class="note-box">
+        <strong>Important:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Always check gauge before leaving home</li>
+          <li>Bring a backup tank for longer trips</li>
+          <li>Turn off when not using to conserve oxygen</li>
+        </ul>
+      </div>
+      
+      <div class="warning-box" style="margin-top: 20px;">
+        <strong>Call 911 if:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>You run out of oxygen and can't breathe</li>
+          <li>Severe shortness of breath</li>
+          <li>Lips or fingers turn blue</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderTankDuration() {
+  return `
+    <div class="calculator-container">
+      <h2 class="screen-title">Tank Duration Calculator</h2>
+      <p style="text-align: center; margin-bottom: 20px; color: #666;">How long will a full tank last?</p>
+      
+      <div class="calc-inputs">
+        <div class="calc-input-group">
+          <label>Tank Size:</label>
+          <select id="tankSize" onchange="calculateDuration()">
+            <option value="">Choose size</option>
+            <option value="A">A - Smallest</option>
+            <option value="D">D - Small</option>
+            <option value="E">E - Medium</option>
+            <option value="M60">M60 - Large</option>
+          </select>
+        </div>
+        
+        <div class="calc-input-group">
+          <label>Flow Rate (LPM):</label>
+          <select id="flowRate" onchange="calculateDuration()">
+            <option value="">Choose rate</option>
+            <option value="0.25">0.25 LPM</option>
+            <option value="0.5">0.5 LPM</option>
+            <option value="1">1 LPM</option>
+            <option value="2">2 LPM</option>
+            <option value="3">3 LPM</option>
+            <option value="4">4 LPM</option>
+            <option value="5">5 LPM</option>
+            <option value="6">6 LPM</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="calcResult" class="calc-result">Select tank size and flow rate above</div>
+      
+      <div class="info-box" style="margin-top: 20px;">
+        <strong>💡 Tips:</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Your prescription: <strong>${document.getElementById('presc').textContent}</strong></li>
+          <li>Full tank = 2000 PSI</li>
+          <li>Half full (1000 PSI) = half the time</li>
+          <li>Bring backup for trips over 2 hours</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function calculateDuration() {
+  const durations = {
+    'A': { '0.25': 11.4, '0.5': 5.7, '1': 2.8, '2': 1.4, '3': 1.0, '4': 0.7, '5': 0.57, '6': 0.47 },
+    'D': { '0.25': 21.2, '0.5': 10.6, '1': 5.3, '2': 2.6, '3': 1.7, '4': 1.3, '5': 1.0, '6': 0.75 },
+    'E': { '0.25': 37.2, '0.5': 18.6, '1': 9.3, '2': 4.6, '3': 3.1, '4': 2.3, '5': 1.8, '6': 1.4 },
+    'M60': { '0.25': 114, '0.5': 57, '1': 28.2, '2': 14.2, '3': 9.4, '4': 7, '5': 5.6, '6': 4.6 }
+  };
+  
+  const tank = document.getElementById('tankSize').value;
+  const flow = document.getElementById('flowRate').value;
+  const result = document.getElementById('calcResult');
+  
+  if (tank && flow && durations[tank] && durations[tank][flow]) {
+    const hours = durations[tank][flow];
+    const h = Math.floor(hours);
+    const m = Math.round((hours - h) * 60);
+    
+    if (h > 0) {
+      result.textContent = `⏱️ Duration: ${h} hour${h !== 1 ? 's' : ''} ${m} minutes`;
+    } else {
+      result.textContent = `⏱️ Duration: ${m} minutes`;
+    }
+  }
+}
+
+function renderCleaning() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">Cleaning & Maintenance</h2>
+      
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 10px; margin: 20px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 12px;">Daily</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Wipe down concentrator if needed</li>
+          <li>Check all tubing is connected</li>
+        </ul>
+      </div>
+      
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 10px; margin: 20px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 12px;">Weekly</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Clean filter: wash with soap, rinse, dry completely</li>
+          <li>Check nasal cannula - replace if dirty</li>
+          <li>Wipe down portable cylinders</li>
+        </ul>
+      </div>
+      
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 10px; margin: 20px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 12px;">Monthly</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Replace nasal cannula</li>
+          <li>Check all connections for cracks</li>
+        </ul>
+      </div>
+      
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 10px; margin: 20px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 12px;">Yearly</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Equipment provider services machines</li>
+          <li>Replace long oxygen tubing</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderTravel() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">Traveling with Oxygen</h2>
+      
+      <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; margin: 15px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 10px;">🚗 By Car</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Secure all equipment</li>
+          <li>Keep concentrator out of sunlight</li>
+          <li>Bring extra filled cylinders</li>
+          <li>Plan for trip time plus buffer</li>
+        </ul>
+      </div>
+      
+      <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; margin: 15px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 10px;">✈️ By Plane</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Call airline 2+ weeks in advance</li>
+          <li>Ask about oxygen policies</li>
+          <li>May need doctor's note</li>
+          <li>Contact UW Health 4 weeks before</li>
+        </ul>
+      </div>
+      
+      <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; margin: 15px 0;">
+        <h3 style="color: #0066cc; margin-bottom: 10px;">🏥 To Appointments</h3>
+        <ul style="margin-left: 20px; font-size: 17px; line-height: 1.8;">
+          <li>Bring portable cylinder</li>
+          <li>Tell staff you have oxygen</li>
+          <li>They can connect you to their oxygen</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderConcentratorWizard() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">Concentrator Troubleshooting</h2>
+      <div class="wizard-prompt">Which lights do you see?</div>
+      <div class="choice-grid">
+        <a href="#" class="choice-button" onclick="showScreen('trouble_conc_green'); return false;">Green only (working normally)</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_conc_no_lights'); return false;">No lights + continuous beeping</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_conc_all_three'); return false;">All 3 lights + continuous beeping</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_conc_red_solid'); return false;">Red solid + continuous beeping</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_conc_yellow_red'); return false;">Yellow solid + Red blinking + periodic beeps</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_conc_yellow_blink'); return false;">Yellow blinking + periodic beeps</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderUltrafillWizard() {
+  return `
+    <div class="task-container">
+      <h2 class="screen-title">UltraFill Troubleshooting</h2>
+      <div class="wizard-prompt">What do you see?</div>
+      <div class="choice-grid">
+        <a href="#" class="choice-button" onclick="showScreen('trouble_ultra_no_bars'); return false;">Power on but no blue bars</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_ultra_connected'); return false;">Cylinder connected but no blue bars</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_ultra_yellow_blink'); return false;">Yellow blinking + periodic beep</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_ultra_yellow_solid'); return false;">Yellow light solid</a>
+        <a href="#" class="choice-button" onclick="showScreen('trouble_ultra_red'); return false;">Red light (any pattern) + alarm</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderTroubleshooting(screenId) {
+  const provider = document.getElementById('prov').textContent;
+  
+  const troubles = {
+    'trouble_conc_green': {
+      what: 'Green light only, no beeping',
+      means: 'Machine is working normally',
+      steps: ['This is normal - concentrator is producing oxygen properly', 'Continue using as prescribed']
+    },
+    'trouble_conc_no_lights': {
+      what: 'No lights, continuous beeping',
+      means: 'Power failure or not plugged in',
+      steps: ['Check power cord is plugged in', 'Check outlet works (try a lamp)', 'Make sure power switch is ON', 'If still not working, call: ' + provider],
+      urgent: 'Switch to portable cylinder while troubleshooting'
+    },
+    'trouble_conc_all_three': {
+      what: 'All 3 lights + continuous beeping',
+      means: 'Machine needs service',
+      steps: ['Turn off concentrator', 'Switch to portable cylinder', 'Call provider immediately: ' + provider, 'Do NOT use until serviced']
+    },
+    'trouble_conc_red_solid': {
+      what: 'Red solid + continuous beeping',
+      means: 'Oxygen purity too low',
+      steps: ['Switch to portable cylinder immediately', 'Turn off concentrator', 'Call provider right away: ' + provider, 'Do NOT use until fixed']
+    },
+    'trouble_conc_yellow_red': {
+      what: 'Yellow solid + Red blinking + periodic beeps',
+      means: 'Connection problem',
+      steps: ['Check nasal cannula is connected', 'Check all tubing connections', 'Look for kinks in tubing', 'Make sure vents aren\'t blocked', 'If alarm continues, call provider']
+    },
+    'trouble_conc_yellow_blink': {
+      what: 'Yellow blinking + periodic beeps',
+      means: 'Filter needs cleaning OR service due',
+      steps: ['Remove filter, wash with soap and water', 'Rinse well and dry completely', 'Put filter back', 'If alarm continues, call for service', 'You can keep using while waiting']
+    },
+    'trouble_ultra_no_bars': {
+      what: 'Power on but no blue bars',
+      means: 'Cylinder not connected properly',
+      steps: ['Make sure cylinder is attached to top', 'Check connection is pushed in all the way', 'Try disconnecting and reconnecting', 'Verify cylinder has refillable connector (green piece)', 'If still no bars, call: ' + provider]
+    },
+    'trouble_ultra_connected': {
+      what: 'Cylinder connected but no blue bars',
+      means: 'Tank may be full OR connection issue',
+      steps: ['Tank might already be full - try different cylinder', 'Check for correct refillable connector', 'Make sure concentrator is turned on', 'Try disconnecting and reconnecting']
+    },
+    'trouble_ultra_yellow_blink': {
+      what: 'Yellow blinking + periodic beeps',
+      means: 'Filling paused or error',
+      steps: ['Press STOP button', 'Unplug UltraFill for 30 seconds', 'Plug back in and try again', 'Check cylinder connection is secure', 'If error repeats, call: ' + provider]
+    },
+    'trouble_ultra_yellow_solid': {
+      what: 'Yellow solid (not blinking)',
+      means: 'Possible overpressure or needs reset',
+      steps: ['Disconnect cylinder', 'Turn off UltraFill', 'Wait 2 minutes', 'Reconnect and try again', 'If yellow stays on, call: ' + provider]
+    },
+    'trouble_ultra_red': {
+      what: 'Red light + alarm',
+      means: 'Serious system error',
+      steps: ['Turn off UltraFill immediately', 'Disconnect any cylinders', 'Call provider right away: ' + provider, 'Do NOT use until serviced']
+    }
+  };
+  
+  const t = troubles[screenId];
+  if (!t) return '<div class="task-container"><p>Error loading troubleshooting info</p></div>';
+  
+  let html = '<div class="troubleshooting-card">';
+  html += '<div class="card-section"><h3>What you see</h3><p>' + t.what + '</p></div>';
+  html += '<div class="card-section"><h3>What it means</h3><p>' + t.means + '</p></div>';
+  html += '<div class="card-section"><h3>What to do</h3><ul>';
+  t.steps.forEach((step, i) => {
+    html += '<li>' + step + '</li>';
+  });
+  html += '</ul></div>';
+  if (t.urgent) {
+    html += '<div class="warning-box"><strong>⏰ Urgent:</strong> ' + t.urgent + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderSettings() {
+  const presc = document.getElementById('presc').textContent;
+  const prov = document.getElementById('prov').textContent;
+  
+  return `
+    <div class="settings-form">
+      <h2 class="screen-title">Settings</h2>
+      <p style="text-align: center; color: #666; margin-bottom: 20px;">Update prescription and contact info</p>
+      
+      <div class="form-group">
+        <label>Oxygen Prescription:</label>
+        <input type="text" id="prescInput" value="${presc}" placeholder="e.g., 2 LPM with activity">
+      </div>
+      
+      <div class="form-group">
+        <label>Equipment Provider:</label>
+        <input type="text" id="provInput" value="${prov}" placeholder="Provider (123) 456-7890">
+      </div>
+      
+      <button class="save-button" onclick="saveSettings(); return false;">💾 Save Settings</button>
+      <div class="success-message" id="successMsg">✅ Settings saved!</div>
+    </div>
+  `;
+}
+
+function saveSettings() {
+  const presc = document.getElementById('prescInput').value;
+  const prov = document.getElementById('provInput').value;
+  
+  try {
+    localStorage.setItem('prescription', presc);
+    localStorage.setItem('provider', prov);
+  } catch (e) {
+    console.log('Could not save to localStorage:', e);
+  }
+  
+  document.getElementById('presc').textContent = presc;
+  document.getElementById('prov').textContent = prov;
+  
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  
+  setTimeout(function() {
+    msg.style.display = 'none';
+    showScreen('home');
+  }, 2000);
+}
+
+function renderPrintables() {
+  return `
+    <div class="printables-content">
+      <strong>OXYGEN EQUIPMENT QUICK REFERENCE</strong>
+      
+      Your prescription: ${document.getElementById('presc').textContent}
+      Equipment help: ${document.getElementById('prov').textContent}
+      Emergency: 911
+      
+      CONCENTRATOR (Big blue machine)
+      • Use at home, plugged in
+      • Green light = working
+      
+      ULTRAFILL (Tank filler)
+      • Fills portable tanks
+      • Takes about 2 hours
+      • Blue bars show progress
+      
+      PORTABLE TANKS (Green cylinders)
+      • For going out
+      • Check gauge before leaving
+      • Only refill tanks with green connector
+      
+      SAFETY RULES:
+      ⚠️ NO SMOKING
+      ⚠️ NO OPEN FLAMES
+      ⚠️ NO OIL/GREASE near oxygen
+      ⚠️ Keep 5 feet from heat
+      
+      For detailed printables, open the separate printable HTML files on a computer and print them.
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
